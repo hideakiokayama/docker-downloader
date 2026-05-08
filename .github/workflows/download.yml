@@ -1,0 +1,19 @@
+name: Docker Image Downloader
+on: [workflow_dispatch]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Pull and Save Docker Images
+        run: |
+          docker pull mariadb:10.11.11
+          docker pull mongo:7.0
+          docker save mariadb:10.11.11 mongo:7.0 -o images.tar
+
+      - name: Upload Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: hpc-backend-images
+          path: images.tar
+          retention-days: 1
